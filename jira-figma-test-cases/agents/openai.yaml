@@ -1,0 +1,5 @@
+interface:
+  display_name: "Jira Figma Test Cases"
+  short_description: "Generate P0 P1 P2 QA cases from Jira and Figma"
+  default_prompt: "Use $jira-figma-test-cases to generate acceptance-first P0, P1, and P2 manual test cases from this Jira ticket and Figma link."
+

@@ -1,0 +1,58 @@
+feature_summary:
+  ticket: "GRM-1234"
+  title: "Example feature title"
+  platform: "web"
+  scope: "full ticket"
+  test_depth: "standard"
+  output_mode: "both"
+assumptions:
+  - "Jira acceptance criteria are incomplete, so error copy is inferred only at flow level."
+coverage:
+  jira_acceptance_criteria:
+    - id: "AC1"
+      text: "User can submit the form successfully."
+    - id: "AC2"
+      text: "Validation appears for required fields."
+  figma_frames:
+    - name: "Create form - default"
+      ref: "Figma frame URL or node"
+    - name: "Create form - validation"
+      ref: "Figma frame URL or node"
+  excluded_scope:
+    - "Backend permission matrix not visible in provided sources."
+test_cases:
+  - id: "P0-001"
+    priority: "P0"
+    category: "happy path"
+    title: "Create item successfully from main entry flow"
+    objective: "Validate the primary user path succeeds."
+    preconditions:
+      - "User has access to the page."
+    steps:
+      - "Open the create flow from the primary entry point."
+      - "Fill all required fields with valid data."
+      - "Submit the form."
+    expected:
+      - "Submission succeeds."
+      - "Success confirmation is shown."
+      - "Created item appears in the expected destination view."
+    source_refs:
+      jira:
+        - "AC1"
+      figma:
+        - "Create form - default"
+        - "Success state"
+    reason_for_priority: "This is the must-pass launch path and maps to the core acceptance criterion."
+    automation_candidate: "yes"
+    risk_tags:
+      - "core-flow"
+      - "release-blocker"
+    notes_or_gaps:
+      - "Success toast text is not confirmed unless visible in Figma."
+missing_info:
+  - "Exact permission combinations were not provided."
+conflicts:
+  - jira_ref: "AC2"
+    figma_ref: "Validation frame"
+    summary: "Jira says inline validation is required, while Figma only shows top-level error text."
+

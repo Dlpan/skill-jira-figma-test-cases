@@ -1,0 +1,24 @@
+---
+description: Generate P0, P1, and P2 manual test cases from a Jira ticket plus one or more Figma links, with acceptance-first prioritization and dual Markdown/YAML output.
+globs:
+alwaysApply: false
+---
+
+# Jira + Figma Test Cases
+
+Use this rule when the user provides a Jira ticket and one or more Figma links and wants executable QA test cases, regression coverage, or acceptance checklists.
+
+Core rules:
+
+- Jira defines product intent.
+- Figma supplements visible flows, states, copy, and UI details.
+- Default to manual test cases.
+- Default to both Markdown and YAML.
+- Surface assumptions, missing information, and Jira/Figma conflicts explicitly.
+
+See:
+
+- `PROMPT.md`
+- `references/markdown-template.md`
+- `references/yaml-schema-example.yaml`
+- `references/priority-policy.md`
