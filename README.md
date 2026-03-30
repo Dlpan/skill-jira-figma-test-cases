@@ -13,4 +13,9 @@ Primary package entry:
 
 - `jira-figma-test-cases/SKILL.md`
 
+Concrete examples:
+
+- `examples/sample-requests.md`
+- `examples/sample-output.md`
+
 This repository is intentionally tool-neutral at the project level so it can be adapted for Codex, Cursor, Claude Code, or other agent runtimes.
